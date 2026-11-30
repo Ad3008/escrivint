@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="ca">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Escrivint…</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<noscript>Activa JavaScript per fer servir Escrivint.</noscript>
+
+<!-- Plantilla de Vue: tot el que hi ha dins de #root el controla js/app.js -->
+<div id="root" v-cloak>
+
+  <div id="app" :class="{ ending: S.phase === 'fading' || S.phase === 'empty' || S.phase === 'final' }">
+
+    <!-- Barra de navegació -->
+    <header class="nav">
+      <div class="tools">
+        <button class="btn round" type="button" aria-haspopup="dialog" :aria-label="t('infoBtn')" @click="open(dInfo)">i</button>
+        <button class="btn round" type="button" aria-haspopup="dialog" :aria-label="t('setBtn')" @click="open(dSet)">Aa</button>
+      </div>
+      <div class="logo" aria-label="Escrivint">Escrivint<span class="dots" aria-hidden="true"><span>.</span><span>.</span><span>.</span></span></div>
+    </header>
+
+    <!-- Zona de missatges -->
+    <main id="stage">
+      <div id="area" ref="area">
+        <div v-for="b in bubbles" :key="b.id" :data-id="b.id"
+             class="bubble" :class="[b.shape, { mine: b.mine, vanish: b.vanish }]" :style="bubbleStyle(b)">
+          <span class="who">{{ b.who }}</span>
+          <span>{{ b.text }}</span>
+        </div>
+      </div>
+      <div id="hint" :class="{ off: S.sent > 0 }" aria-hidden="true">
+        <p>{{ t('hint') }}</p>
+        <svg viewBox="0 0 64 64"><path d="M14 8 C 40 10, 50 28, 34 46"/><path d="M24 40 L 34 47 L 42 36"/></svg>
+      </div>
+    </main>
+
+    <!-- Camp de text, suggeriments i botó d'enviar -->
+    <footer id="composer" @focusout="onFocusOut">
+      <div id="sugs" v-if="sugsVisible">
+        <button v-for="s in sugs" :key="s" class="btn" type="button" @pointerdown.prevent @click="pickSug(s)">{{ s }}</button>
+      </div>
+      <div class="meta"><span>{{ t('count', { n: S.sent }) }}</span></div>
+      <form id="form" autocomplete="off" @submit.prevent="send">
+        <label class="sr" for="msg">{{ t('placeholder') }}</label>
+        <input class="field" id="msg" ref="msgInput" type="text" maxlength="140" enterkeyhint="send"
+               v-model="draft" :placeholder="t('placeholder')" :readonly="S.locked"
+               @focus="showSugs" @input="showSugs" @click="showSugs">
+        <button class="btn primary round" id="send" type="submit" :aria-label="t('send')" :disabled="S.locked || S.phase !== 'chat'" @pointerdown.prevent>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.5 19.5 12 13 18.5"/></svg>
+        </button>
+      </form>
+    </footer>
+  </div>
+
+  <!-- Pantalla final buida -->
+  <div id="void" :class="{ on: voidOn }" aria-live="polite">
+    <p id="final" :class="{ on: finalOn }">{{ finalOn ? t('final') : '' }}</p>
+    <button class="btn primary" id="again" type="button" :class="{ on: againOn }" :disabled="!againOn" @click="restart">{{ t('restart') }}</button>
+  </div>
+  <div class="sr" aria-live="polite">{{ liveText }}</div>
+
+  <!-- Pantalla 1: nom -->
+  <dialog ref="dName" aria-labelledby="nameT" @cancel.prevent>
+    <form @submit.prevent="submitName">
+      <h2 id="nameT">{{ t('nameTitle') }}</h2>
+      <p>{{ t('nameText') }}</p>
+      <label class="sr" for="nameIn">{{ t('nameLabel') }}</label>
+      <input class="field" id="nameIn" ref="nameIn" type="text" required maxlength="24" autocomplete="given-name"
+             v-model.trim="nameInput" :placeholder="t('namePh')">
+      <div class="row end"><button class="btn primary" type="submit">{{ t('nameBtn') }}</button></div>
+    </form>
+  </dialog>
+
+  <!-- Pantalla 5: continuar escrivint? -->
+  <dialog ref="dCont" aria-labelledby="contT" @cancel.prevent>
+    <h2 id="contT">{{ t('contTitle') }}</h2>
+    <p>{{ t('contText', { n: S.sent }) }}</p>
+    <div class="row">
+      <button class="btn primary" type="button" @click="continueWriting">{{ t('yes') }}</button>
+      <button class="btn" type="button" @click="stopWriting(dCont)">{{ t('no') }}</button>
+    </div>
+  </dialog>
+
+  <!-- Pantalla 6: frase reflexiva -->
+  <dialog ref="dRef" aria-labelledby="refT" @cancel.prevent>
+    <h2 class="sr" id="refT">{{ t('refTitle') }}</h2>
+    <p class="phrase">{{ t('refText') }}</p>
+    <div class="row">
+      <button class="btn primary" type="button" @click="stopWriting(dRef)">{{ t('refStop') }}</button>
+      <button class="btn" type="button" @click="restart">{{ t('refRestart') }}</button>
+    </div>
+  </dialog>
+
+  <!-- Informació del projecte -->
+  <dialog ref="dInfo" aria-labelledby="infoT">
+    <h2 id="infoT">{{ t('infoTitle') }}</h2>
+    <p>{{ t('info1') }}</p>
+    <p>{{ t('info2') }}</p>
+    <p class="small">{{ t('info3') }}</p>
+    <div class="row end"><button class="btn primary" type="button" @click="dInfo.close()">{{ t('close') }}</button></div>
+  </dialog>
+
+  <!-- Accessibilitat i idioma -->
+  <dialog ref="dSet" aria-labelledby="setT">
+    <h2 id="setT">{{ t('setTitle') }}</h2>
+
+    <fieldset class="set"><legend>{{ t('lang') }}</legend>
+      <div class="seg">
+        <input type="radio" name="lang" id="l-ca" value="ca" v-model="prefs.lang"><label for="l-ca">Català</label>
+        <input type="radio" name="lang" id="l-es" value="es" v-model="prefs.lang"><label for="l-es">Castellano</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="set"><legend>{{ t('size') }}</legend>
+      <div class="seg">
+        <input type="radio" name="size" id="s1" :value="1" v-model.number="prefs.scale"><label for="s1">{{ t('s1') }}</label>
+        <input type="radio" name="size" id="s2" :value="1.25" v-model.number="prefs.scale"><label for="s2">{{ t('s2') }}</label>
+        <input type="radio" name="size" id="s3" :value="1.5" v-model.number="prefs.scale"><label for="s3">{{ t('s3') }}</label>
+      </div>
+    </fieldset>
+
+    <fieldset class="set"><legend>{{ t('sound') }}</legend>
+      <label for="vol" class="small">{{ t('volume') }}</label>
+      <input type="range" id="vol" min="0" max="100" step="5" v-model.number="prefs.vol" @change="blip(500, 700, 1)">
+      <label class="chk"><input type="checkbox" v-model="prefs.mute"><span>{{ t('mute') }}</span></label>
+    </fieldset>
+
+    <label class="chk"><input type="checkbox" v-model="prefs.tts" @change="prefs.tts && speak(t('placeholder'), true)"><span>{{ t('tts') }}</span></label>
+    <label class="chk"><input type="checkbox" v-model="prefs.calm"><span>{{ t('calm') }}</span></label>
+
+    <div class="row end"><button class="btn primary" type="button" @click="dSet.close()">{{ t('close') }}</button></div>
+  </dialog>
+
+</div>
+
+<!-- Vue 3 (còpia local, no cal internet) i scripts de l'obra. L'ordre importa. -->
+<script src="js/vendor/vue.global.prod.js"></script>
+<script src="js/data.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

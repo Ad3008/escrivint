@@ -1,0 +1,16 @@
+{
+  "profiles": [
+    { "name": "Marta", "hue": 210 },
+    { "name": "Pau", "hue": 30 },
+    { "name": "Laia", "hue": 330 },
+    { "name": "Jordi", "hue": 150 },
+    { "name": "Núria", "hue": 280 },
+    { "name": "Àlex", "hue": 60 },
+    { "name": "Clara", "hue": 180 },
+    { "name": "Biel", "hue": 100 },
+    { "name": "Mama", "hue": 350 },
+    { "name": "Grup Classe", "hue": 250 },
+    { "name": "Feina · Grup", "hue": 20 }
+  ],
+  "films": ["Zootrópolis 2", "Wicked: For Good", "Avatar: Foc i cendres", "Sinners", "Superman", "Los pecadores"]
+}

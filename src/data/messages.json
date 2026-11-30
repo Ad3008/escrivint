@@ -1,0 +1,20 @@
+{
+  "ca": {
+    "sugs": ["Ei, com estàs?", "Què tal ha anat el dia?", "Necessites res?", "Vols que parlem?", "Estic aquí si em necessites", "Què tal el cap de setmana?", "Tot bé per aquí, i tu?", "Em dius com ha anat?", "Gràcies per avisar!", "Ja t’escric més tard", "Com ha anat la reunió?", "Et va bé que ens veiem?"],
+    "tiers": [
+      ["Ei {nom}! Quin gust llegir-te", "Justament pensava en tu", "Has vist {peli}? Hi hem d’anar", "Estic fent una cosa, t’escric més tard", "Hola! Tinc un dia boig", "Ostres, quant de temps!", "Has vist que {peli} es va estrenar el {data}?"],
+      ["Pots parlar un moment?", "Et passo una nota de veu, escolta-la!", "Has vist el que he penjat?", "{nom}, necessito un consell", "Aquesta nit sopem tots, vens?", "Ja he vist {peli}, és molt bona", "{peli} es va estrenar el {data}. Hi anem?"],
+      ["Hi ets? Et necessito per una cosa", "12 missatges nous", "{nom}, em contestes?", "Pots ajudar-me amb una cosa petita?", "T’he trucat dues vegades", "Mira el grup, tothom ho comenta"],
+      ["{nom}!!", "Nou missatge", "Respon, si us plau", "Ets l’única persona que em respon", "Un moment només", "+99 notificacions", "Escolta’m, {nom}"]
+    ]
+  },
+  "es": {
+    "sugs": ["Ey, ¿cómo estás?", "¿Qué tal ha ido el día?", "¿Necesitas algo?", "¿Quieres que hablemos?", "Estoy aquí si me necesitas", "¿Qué tal el fin de semana?", "Todo bien por aquí, ¿y tú?", "¿Me cuentas cómo ha ido?", "¡Gracias por avisar!", "Te escribo más tarde", "¿Cómo fue la reunión?", "¿Te va bien que nos veamos?"],
+    "tiers": [
+      ["¡Ey {nom}! Qué gusto leerte", "Justo estaba pensando en ti", "¿Has visto {peli}? Tenemos que ir", "Estoy con algo, te escribo luego", "¡Hola! Tengo un día de locos", "¡Madre mía, cuánto tiempo!", "¿Has visto que {peli} se estrenó el {data}?"],
+      ["¿Puedes hablar un momento?", "Te paso una nota de voz, ¡escúchala!", "¿Has visto lo que he subido?", "{nom}, necesito un consejo", "Esta noche cenamos todos, ¿vienes?", "Ya he visto {peli}, es muy buena", "{peli} se estrenó el {data}. ¿Vamos?"],
+      ["¿Estás? Te necesito para una cosa", "12 mensajes nuevos", "{nom}, ¿me contestas?", "¿Me ayudas con una cosita?", "Te he llamado dos veces", "Mira el grupo, todos lo comentan"],
+      ["¡¡{nom}!!", "Mensaje nuevo", "Responde, por favor", "Eres la única persona que me responde", "Un momento solo", "+99 notificaciones", "Escúchame, {nom}"]
+    ]
+  }
+}

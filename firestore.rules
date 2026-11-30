@@ -1,0 +1,16 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Perfils dels contactes i missatges de l'obra: només lectura des de la web.
+    // S'omplen amb "npm run seed" (compte de servei, que no passa per aquestes regles).
+    match /perfils/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+    match /missatges/{id} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
