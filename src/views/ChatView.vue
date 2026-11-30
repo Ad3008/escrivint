@@ -250,7 +250,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="hint" :class="{ off: session.sent > 0 }" aria-hidden="true">
         <p>{{ prefs.t('hint') }}</p>
-        <svg viewBox="0 0 64 64"><path d="M14 8 C 40 10, 50 28, 34 46" /><path d="M24 40 L 34 47 L 42 36" /></svg>
+        <svg viewBox="0 0 64 64"><path d="M30 6 C 22 18, 42 28, 32 52" /><path d="M42 46 L 32 52 L 29 40" /></svg>
       </div>
     </div>
 
