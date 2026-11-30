@@ -5,13 +5,13 @@
       {
         "id": "com_estas",
         "claus": ["com estas", "com esteu", "com va", "que tal", "com et va", "tot be", "com ho portes", "com anem"],
-        "escolta": ["Bé! Bé, no sé… tinc un dia raro. I tu, {nom}?", "Tirant, ja saps. Gràcies per preguntar", "Molt bé! Feia dies que no em preguntaven això", "Cansat/da, però bé. I tu com estàs?"],
+        "escolta": ["Bé! Bé, no sé… tinc un dia raro. I tu, {nom}?", "Tirant, ja saps. Gràcies per preguntar", "Molt bé! Feia dies que no em preguntaven això", "Amb son, però bé. I tu com estàs?"],
         "mig": ["Bé, bé. Escolta, una cosa…", "Tirant. Per cert, has vist el que he penjat?", "Bé, i ara que ho dius: em pots fer un favor?"]
       },
       {
         "id": "malament",
         "claus": ["trist", "trista", "malament", "fatal", "cansat", "cansada", "plorar", "plorant", "sol", "sola", "estres", "estressat", "estressada", "agobiat", "agobiada", "no puc mes"],
-        "escolta": ["Ostres, {nom}… vols que en parlem?", "Ho sento molt. Aquí em tens", "Què ha passat? Explica-m'ho", "Ei, no estàs sol/a. Truca'm si vols"],
+        "escolta": ["Ostres, {nom}… vols que en parlem?", "Ho sento molt. Aquí em tens", "Què ha passat? Explica-m'ho", "Ei, que em tens aquí. Truca'm si vols"],
         "mig": ["Uf, ja… jo també estic fatal, saps?", "Vaja. Doncs jo tinc un dia que ni t'ho imagines", "Ja t'entenc. Per cert, avui m'ha passat una cosa…"]
       },
       {
@@ -30,7 +30,7 @@
         "id": "quedar",
         "claus": ["quedem", "quedar", "ens veiem", "veure ns", "sopar", "dinar", "cafe", "cervesa", "vens", "venir", "cap de setmana", "dissabte", "divendres"],
         "escolta": ["Sí! Quan et va bé?", "M'encantaria. Dissabte?", "Va, quedem! Ja tocava", "Sí, sí, ja tinc ganes de veure't"],
-        "mig": ["Potser… aquesta setmana ho tinc fatal. Per cert, has vist {peli}?", "Ja veurem, que vaig molt liat/da. Escolta, una cosa:", "Sí, però que sigui a prop de casa meva, eh?"]
+        "mig": ["Potser… aquesta setmana ho tinc fatal. Per cert, has vist {peli}?", "Ja veurem, que vaig de bòlit. Escolta, una cosa:", "Sí, però que sigui a prop de casa meva, eh?"]
       },
       {
         "id": "peli",
@@ -41,7 +41,7 @@
       {
         "id": "feina",
         "claus": ["feina", "treball", "reunio", "examen", "examens", "classe", "estudiar", "estudiant", "deures", "practica"],
-        "escolta": ["Com ha anat? Segur que molt bé", "Uf, ànims! Ja queda menys", "Explica'm com ha anat, que estic intrigat/da"],
+        "escolta": ["Com ha anat? Segur que molt bé", "Uf, ànims! Ja queda menys", "Explica'm com ha anat, que tinc curiositat"],
         "mig": ["Jo sí que tinc feina… no saps el dia que porto", "Ah, ja. Per cert, em pots passar els apunts?", "Bé, bé. Escolta, que tinc una cosa urgent"]
       },
       {
@@ -53,7 +53,7 @@
       {
         "id": "perdo",
         "claus": ["perdo", "perdona", "ho sento", "disculpa", "sorry"],
-        "escolta": ["Tranquil/la, no passa res", "No et preocupis, {nom}", "Ja està oblidat"],
+        "escolta": ["Tranqui, no passa res", "No et preocupis, {nom}", "Ja està oblidat"],
         "mig": ["Bé… ja en parlarem. Ara necessito una cosa", "D'acord. Doncs ara em deus una"]
       },
       {
@@ -87,13 +87,13 @@
       {
         "id": "com_estas",
         "claus": ["como estas", "como estais", "como va", "que tal", "como te va", "todo bien", "como lo llevas", "como vamos"],
-        "escolta": ["¡Bien! Bueno, no sé… tengo un día raro. ¿Y tú, {nom}?", "Tirando, ya sabes. Gracias por preguntar", "¡Muy bien! Hacía días que nadie me lo preguntaba", "Cansado/a, pero bien. ¿Y tú cómo estás?"],
+        "escolta": ["¡Bien! Bueno, no sé… tengo un día raro. ¿Y tú, {nom}?", "Tirando, ya sabes. Gracias por preguntar", "¡Muy bien! Hacía días que nadie me lo preguntaba", "Con sueño, pero bien. ¿Y tú cómo estás?"],
         "mig": ["Bien, bien. Oye, una cosa…", "Tirando. Por cierto, ¿has visto lo que he subido?", "Bien, y ahora que lo dices: ¿me haces un favor?"]
       },
       {
         "id": "malament",
         "claus": ["triste", "mal", "fatal", "cansado", "cansada", "llorar", "llorando", "solo", "sola", "estres", "estresado", "estresada", "agobiado", "agobiada", "no puedo mas"],
-        "escolta": ["Vaya, {nom}… ¿quieres que hablemos?", "Lo siento mucho. Aquí me tienes", "¿Qué ha pasado? Cuéntamelo", "Oye, no estás solo/a. Llámame si quieres"],
+        "escolta": ["Vaya, {nom}… ¿quieres que hablemos?", "Lo siento mucho. Aquí me tienes", "¿Qué ha pasado? Cuéntamelo", "Oye, que me tienes aquí. Llámame si quieres"],
         "mig": ["Uf, ya… yo también estoy fatal, ¿sabes?", "Vaya. Pues yo tengo un día que ni te imaginas", "Te entiendo. Por cierto, hoy me ha pasado una cosa…"]
       },
       {
@@ -112,7 +112,7 @@
         "id": "quedar",
         "claus": ["quedamos", "quedar", "nos vemos", "vernos", "veamos", "cenar", "cena", "comer", "cafe", "cerveza", "vienes", "venir", "fin de semana", "sabado", "viernes"],
         "escolta": ["¡Sí! ¿Cuándo te va bien?", "Me encantaría. ¿El sábado?", "¡Venga, quedamos! Ya tocaba", "Sí, sí, tengo ganas de verte"],
-        "mig": ["Quizás… esta semana la tengo fatal. Por cierto, ¿has visto {peli}?", "Ya veremos, que voy muy liado/a. Oye, una cosa:", "Sí, pero cerca de mi casa, ¿eh?"]
+        "mig": ["Quizás… esta semana la tengo fatal. Por cierto, ¿has visto {peli}?", "Ya veremos, que voy a tope. Oye, una cosa:", "Sí, pero cerca de mi casa, ¿eh?"]
       },
       {
         "id": "peli",
@@ -123,7 +123,7 @@
       {
         "id": "feina",
         "claus": ["trabajo", "curro", "reunion", "examen", "examenes", "clase", "estudiar", "estudiando", "deberes", "practica", "jefe"],
-        "escolta": ["¿Cómo ha ido? Seguro que muy bien", "Uf, ¡ánimo! Ya queda menos", "Cuéntame cómo ha ido, que estoy intrigado/a"],
+        "escolta": ["¿Cómo ha ido? Seguro que muy bien", "Uf, ¡ánimo! Ya queda menos", "Cuéntame cómo ha ido, que tengo curiosidad"],
         "mig": ["Yo sí que tengo trabajo… no sabes el día que llevo", "Ah, ya. Por cierto, ¿me pasas los apuntes?", "Bien, bien. Oye, que tengo una cosa urgente"]
       },
       {
@@ -135,7 +135,7 @@
       {
         "id": "perdo",
         "claus": ["perdon", "perdona", "lo siento", "disculpa", "sorry"],
-        "escolta": ["Tranquilo/a, no pasa nada", "No te preocupes, {nom}", "Ya está olvidado"],
+        "escolta": ["Tranqui, no pasa nada", "No te preocupes, {nom}", "Ya está olvidado"],
         "mig": ["Bueno… ya hablaremos. Ahora necesito una cosa", "Vale. Pues ahora me debes una"]
       },
       {
