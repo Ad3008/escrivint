@@ -84,10 +84,11 @@ async function addBubble(text, who, hue, mine) {
 }
 
 /* ---------- Enviament i respostes del sistema ---------- */
-function reply(tier, delay, who) {
+// Si es passa el missatge de la persona, es busca una resposta que hi tingui relació (replies.json).
+function reply(tier, delay, who, said = '') {
   later(() => {
     if (session.phase !== 'chat') return
-    const text = session.pickLine(tier, prefs.lang)
+    const text = (said && session.pickReply(said, tier, prefs.lang)) || session.pickLine(tier, prefs.lang)
     addBubble(text, who.name, who.hue, false)
     speech.say(`${who.name}: ${text}`)
     live.announce(`${who.name}: ${text}`)
@@ -103,7 +104,7 @@ function onSend(text) {
 
   const tier = Math.min(3, Math.floor((session.sent - 1) / 5))
   const who = shuffle(content.profiles).slice(0, 3)
-  reply(tier, 700, who[0])
+  reply(tier, 700, who[0], text)
   reply(tier, 1600, who[1])
   if (tier >= 2) reply(tier, 2300, who[2])
 
@@ -250,7 +251,7 @@ onBeforeUnmount(() => {
       </div>
       <div class="hint" :class="{ off: session.sent > 0 }" aria-hidden="true">
         <p>{{ prefs.t('hint') }}</p>
-        <svg viewBox="0 0 64 64"><path d="M30 6 C 22 18, 42 28, 32 52" /><path d="M42 46 L 32 52 L 29 40" /></svg>
+        <svg viewBox="0 0 48 96"><path d="M24 4 C 12 24, 36 44, 24 88" /><path d="M33 80 L 24 88 L 20 77" /></svg>
       </div>
     </div>
 

@@ -117,9 +117,9 @@ input[type=range], input[type=checkbox], input[type=radio] { display: inline-blo
 .bubble .who::before { content: ""; width: .7em; height: .7em; border-radius: 50%; background: hsl(var(--h, 210) 55% 58%); border: 1.5px solid var(--ink); flex: none; }
 .bubble.mine .who::before { background: var(--hi); }
 
-.hint { position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; z-index: 1; width: min(80%, 20rem); transition: opacity .6s; color: var(--ink-soft); }
+.hint { position: absolute; left: 50%; bottom: .25rem; transform: translateX(-50%); text-align: center; pointer-events: none; z-index: 1; width: min(80%, 20rem); transition: opacity .6s; color: var(--ink-soft); }
 .hint p { font-family: var(--font-display); font-size: 1.5rem; line-height: 1.25; margin: 0 0 .4rem; color: var(--ink); }
-.hint svg { width: 64px; height: 64px; stroke: var(--blue); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hint svg { display: block; margin: 0 auto; width: 44px; height: 88px; stroke: var(--blue); fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .hint.off { opacity: 0; }
 
 /* Compositor */

@@ -1,0 +1,167 @@
+{
+  "_info": "Respostes que tenen en compte el que escriu la persona. Es busquen les paraules clau (sense accents ni majúscules) en l'ordre de la llista i s'usa el primer tema que coincideix. 'escolta' = nivell 1 (missatges 1-5, et responen); 'mig' = nivell 2 (missatges 6-10, et responen a mitges i canvien de tema). A partir del missatge 11 ja no t'escolta ningú i es fan servir les línies de messages.json. 'pregunta' és el tema de reserva quan el missatge porta '?' però no coincideix amb cap altre.",
+  "ca": {
+    "temes": [
+      {
+        "id": "com_estas",
+        "claus": ["com estas", "com esteu", "com va", "que tal", "com et va", "tot be", "com ho portes", "com anem"],
+        "escolta": ["Bé! Bé, no sé… tinc un dia raro. I tu, {nom}?", "Tirant, ja saps. Gràcies per preguntar", "Molt bé! Feia dies que no em preguntaven això", "Cansat/da, però bé. I tu com estàs?"],
+        "mig": ["Bé, bé. Escolta, una cosa…", "Tirant. Per cert, has vist el que he penjat?", "Bé, i ara que ho dius: em pots fer un favor?"]
+      },
+      {
+        "id": "malament",
+        "claus": ["trist", "trista", "malament", "fatal", "cansat", "cansada", "plorar", "plorant", "sol", "sola", "estres", "estressat", "estressada", "agobiat", "agobiada", "no puc mes"],
+        "escolta": ["Ostres, {nom}… vols que en parlem?", "Ho sento molt. Aquí em tens", "Què ha passat? Explica-m'ho", "Ei, no estàs sol/a. Truca'm si vols"],
+        "mig": ["Uf, ja… jo també estic fatal, saps?", "Vaja. Doncs jo tinc un dia que ni t'ho imagines", "Ja t'entenc. Per cert, avui m'ha passat una cosa…"]
+      },
+      {
+        "id": "estimar",
+        "claus": ["t estimo", "us estimo", "et trobo a faltar", "us trobo a faltar", "et vull", "carinyo", "petons", "abracada"],
+        "escolta": ["I jo a tu, {nom} ❤", "Ooh, m'has alegrat el dia", "Jo també et trobo a faltar. Quedem aviat?"],
+        "mig": ["❤ Ei, i podries passar-me allò que et vaig demanar?", "Jo també! Per cert, necessito que em facis un favor"]
+      },
+      {
+        "id": "ajuda",
+        "claus": ["necessites", "ajuda", "ajudar", "ajudo", "puc fer", "et puc", "vols que parlem", "estic aqui", "parlem"],
+        "escolta": ["Gràcies, {nom}. De fet sí, em vindria bé parlar", "Ets un sol. Ara no, però ho tindré en compte", "Quina sort tenir-te. Després t'ho explico"],
+        "mig": ["Sí! Ja que t'hi ofereixes, em pots ajudar amb una mudança?", "Doncs sí: em fas el treball de dijous? 😅", "Sí, sí. Necessito diners, de fet…"]
+      },
+      {
+        "id": "quedar",
+        "claus": ["quedem", "quedar", "ens veiem", "veure ns", "sopar", "dinar", "cafe", "cervesa", "vens", "venir", "cap de setmana", "dissabte", "divendres"],
+        "escolta": ["Sí! Quan et va bé?", "M'encantaria. Dissabte?", "Va, quedem! Ja tocava", "Sí, sí, ja tinc ganes de veure't"],
+        "mig": ["Potser… aquesta setmana ho tinc fatal. Per cert, has vist {peli}?", "Ja veurem, que vaig molt liat/da. Escolta, una cosa:", "Sí, però que sigui a prop de casa meva, eh?"]
+      },
+      {
+        "id": "peli",
+        "claus": ["peli", "pelicula", "cine", "cinema", "serie", "netflix"],
+        "escolta": ["Has vist {peli}? Diuen que està molt bé", "Anem a veure {peli}! Fa dies que hi penso", "Jo vull veure {peli}, t'hi apuntes?"],
+        "mig": ["Jo ja he vist {peli}. Bé, ara t'explico el meu dia", "Ah, {peli}… ara no em ve de gust. Escolta:"]
+      },
+      {
+        "id": "feina",
+        "claus": ["feina", "treball", "reunio", "examen", "examens", "classe", "estudiar", "estudiant", "deures", "practica"],
+        "escolta": ["Com ha anat? Segur que molt bé", "Uf, ànims! Ja queda menys", "Explica'm com ha anat, que estic intrigat/da"],
+        "mig": ["Jo sí que tinc feina… no saps el dia que porto", "Ah, ja. Per cert, em pots passar els apunts?", "Bé, bé. Escolta, que tinc una cosa urgent"]
+      },
+      {
+        "id": "gracies",
+        "claus": ["gracies", "merci", "moltes gracies", "graciess"],
+        "escolta": ["De res, {nom}!", "A tu! 😊", "Per a això hi som"],
+        "mig": ["De res. Ara em toca a mi demanar-te una cosa", "Res! Per cert, me'n dec una, no?"]
+      },
+      {
+        "id": "perdo",
+        "claus": ["perdo", "perdona", "ho sento", "disculpa", "sorry"],
+        "escolta": ["Tranquil/la, no passa res", "No et preocupis, {nom}", "Ja està oblidat"],
+        "mig": ["Bé… ja en parlarem. Ara necessito una cosa", "D'acord. Doncs ara em deus una"]
+      },
+      {
+        "id": "adeu",
+        "claus": ["adeu", "fins despres", "fins dema", "bona nit", "me n vaig", "ja t escric", "despres parlem", "mes tard"],
+        "escolta": ["Bona nit, {nom}! Parlem demà", "Adeu! Cuida't", "Fins després! Escriu-me quan puguis"],
+        "mig": ["Ja te'n vas? Espera, una cosa ràpida…", "No, espera! Encara no", "Bé… abans d'anar-te'n, pots mirar el grup?"]
+      },
+      {
+        "id": "be",
+        "claus": ["estic be", "molt be", "genial", "perfecte", "tot perfecte", "content", "contenta", "felic"],
+        "escolta": ["Que bé! M'alegro molt", "Genial, {nom}! Se't nota", "Això sí que és una bona notícia"],
+        "mig": ["Que bé. Jo no tant, la veritat…", "Me n'alegro. Escolta, per cert:"]
+      },
+      {
+        "id": "salutacio",
+        "claus": ["hola", "ei", "eii", "bon dia", "bona tarda", "bones", "holaa", "hey"],
+        "escolta": ["Ei {nom}! Quin gust llegir-te", "Hola! Justament pensava en tu", "Bon dia! Com va tot?", "Ei! Quant de temps!"],
+        "mig": ["Ei. Pots parlar un moment?", "Hola, {nom}. Necessito un consell", "Ei, per fi! T'he escrit tres vegades"]
+      },
+      {
+        "id": "pregunta",
+        "claus": [],
+        "escolta": ["Bona pregunta… deixa'm pensar-hi", "Mmm, no ho sé. Tu què creus?", "Ara t'ho dic, que estic mirant-ho"],
+        "mig": ["No ho sé. Per cert, tu has mirat el grup?", "Ni idea. Escolta, et puc preguntar una cosa jo?"]
+      }
+    ]
+  },
+  "es": {
+    "temes": [
+      {
+        "id": "com_estas",
+        "claus": ["como estas", "como estais", "como va", "que tal", "como te va", "todo bien", "como lo llevas", "como vamos"],
+        "escolta": ["¡Bien! Bueno, no sé… tengo un día raro. ¿Y tú, {nom}?", "Tirando, ya sabes. Gracias por preguntar", "¡Muy bien! Hacía días que nadie me lo preguntaba", "Cansado/a, pero bien. ¿Y tú cómo estás?"],
+        "mig": ["Bien, bien. Oye, una cosa…", "Tirando. Por cierto, ¿has visto lo que he subido?", "Bien, y ahora que lo dices: ¿me haces un favor?"]
+      },
+      {
+        "id": "malament",
+        "claus": ["triste", "mal", "fatal", "cansado", "cansada", "llorar", "llorando", "solo", "sola", "estres", "estresado", "estresada", "agobiado", "agobiada", "no puedo mas"],
+        "escolta": ["Vaya, {nom}… ¿quieres que hablemos?", "Lo siento mucho. Aquí me tienes", "¿Qué ha pasado? Cuéntamelo", "Oye, no estás solo/a. Llámame si quieres"],
+        "mig": ["Uf, ya… yo también estoy fatal, ¿sabes?", "Vaya. Pues yo tengo un día que ni te imaginas", "Te entiendo. Por cierto, hoy me ha pasado una cosa…"]
+      },
+      {
+        "id": "estimar",
+        "claus": ["te quiero", "os quiero", "te echo de menos", "os echo de menos", "carino", "besos", "abrazo"],
+        "escolta": ["Y yo a ti, {nom} ❤", "Ooh, me has alegrado el día", "Yo también te echo de menos. ¿Quedamos pronto?"],
+        "mig": ["❤ Oye, ¿me podrías pasar eso que te pedí?", "¡Yo también! Por cierto, necesito que me hagas un favor"]
+      },
+      {
+        "id": "ajuda",
+        "claus": ["necesitas", "ayuda", "ayudar", "ayudo", "puedo hacer", "te puedo", "quieres que hablemos", "estoy aqui", "hablamos"],
+        "escolta": ["Gracias, {nom}. La verdad es que sí, me vendría bien hablar", "Eres un sol. Ahora no, pero lo tendré en cuenta", "Qué suerte tenerte. Luego te cuento"],
+        "mig": ["¡Sí! Ya que te ofreces, ¿me ayudas con una mudanza?", "Pues sí: ¿me haces el trabajo del jueves? 😅", "Sí, sí. Necesito dinero, de hecho…"]
+      },
+      {
+        "id": "quedar",
+        "claus": ["quedamos", "quedar", "nos vemos", "vernos", "veamos", "cenar", "cena", "comer", "cafe", "cerveza", "vienes", "venir", "fin de semana", "sabado", "viernes"],
+        "escolta": ["¡Sí! ¿Cuándo te va bien?", "Me encantaría. ¿El sábado?", "¡Venga, quedamos! Ya tocaba", "Sí, sí, tengo ganas de verte"],
+        "mig": ["Quizás… esta semana la tengo fatal. Por cierto, ¿has visto {peli}?", "Ya veremos, que voy muy liado/a. Oye, una cosa:", "Sí, pero cerca de mi casa, ¿eh?"]
+      },
+      {
+        "id": "peli",
+        "claus": ["peli", "pelicula", "cine", "serie", "netflix"],
+        "escolta": ["¿Has visto {peli}? Dicen que está muy bien", "¡Vamos a ver {peli}! Hace días que lo pienso", "Yo quiero ver {peli}, ¿te apuntas?"],
+        "mig": ["Yo ya he visto {peli}. Bueno, ahora te cuento mi día", "Ah, {peli}… ahora no me apetece. Oye:"]
+      },
+      {
+        "id": "feina",
+        "claus": ["trabajo", "curro", "reunion", "examen", "examenes", "clase", "estudiar", "estudiando", "deberes", "practica", "jefe"],
+        "escolta": ["¿Cómo ha ido? Seguro que muy bien", "Uf, ¡ánimo! Ya queda menos", "Cuéntame cómo ha ido, que estoy intrigado/a"],
+        "mig": ["Yo sí que tengo trabajo… no sabes el día que llevo", "Ah, ya. Por cierto, ¿me pasas los apuntes?", "Bien, bien. Oye, que tengo una cosa urgente"]
+      },
+      {
+        "id": "gracies",
+        "claus": ["gracias", "graciass", "muchas gracias", "merci"],
+        "escolta": ["¡De nada, {nom}!", "¡A ti! 😊", "Para eso estamos"],
+        "mig": ["De nada. Ahora me toca a mí pedirte una cosa", "¡Nada! Por cierto, me debes una, ¿no?"]
+      },
+      {
+        "id": "perdo",
+        "claus": ["perdon", "perdona", "lo siento", "disculpa", "sorry"],
+        "escolta": ["Tranquilo/a, no pasa nada", "No te preocupes, {nom}", "Ya está olvidado"],
+        "mig": ["Bueno… ya hablaremos. Ahora necesito una cosa", "Vale. Pues ahora me debes una"]
+      },
+      {
+        "id": "adeu",
+        "claus": ["adios", "hasta luego", "hasta manana", "buenas noches", "me voy", "te escribo", "luego hablamos", "mas tarde"],
+        "escolta": ["¡Buenas noches, {nom}! Hablamos mañana", "¡Adiós! Cuídate", "¡Hasta luego! Escríbeme cuando puedas"],
+        "mig": ["¿Ya te vas? Espera, una cosa rápida…", "¡No, espera! Todavía no", "Bueno… antes de irte, ¿puedes mirar el grupo?"]
+      },
+      {
+        "id": "be",
+        "claus": ["estoy bien", "muy bien", "genial", "perfecto", "todo perfecto", "contento", "contenta", "feliz"],
+        "escolta": ["¡Qué bien! Me alegro mucho", "¡Genial, {nom}! Se te nota", "Eso sí que es una buena noticia"],
+        "mig": ["Qué bien. Yo no tanto, la verdad…", "Me alegro. Oye, por cierto:"]
+      },
+      {
+        "id": "salutacio",
+        "claus": ["hola", "ey", "eyy", "buenos dias", "buenas tardes", "buenas", "holaa", "hey"],
+        "escolta": ["¡Ey {nom}! Qué gusto leerte", "¡Hola! Justo estaba pensando en ti", "¡Buenos días! ¿Cómo va todo?", "¡Ey! ¡Cuánto tiempo!"],
+        "mig": ["Ey. ¿Puedes hablar un momento?", "Hola, {nom}. Necesito un consejo", "¡Ey, por fin! Te he escrito tres veces"]
+      },
+      {
+        "id": "pregunta",
+        "claus": [],
+        "escolta": ["Buena pregunta… déjame pensarlo", "Mmm, no lo sé. ¿Tú qué crees?", "Ahora te lo digo, que lo estoy mirando"],
+        "mig": ["No lo sé. Por cierto, ¿tú has mirado el grupo?", "Ni idea. Oye, ¿te puedo preguntar algo yo?"]
+      }
+    ]
+  }
+}
