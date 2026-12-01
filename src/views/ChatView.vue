@@ -156,7 +156,27 @@ watch([showCont, showRef], ([c, r]) => {
   }
 })
 watch(showCont, (v) => v && speech.say(prefs.t('contTitle'), true))
-watch(showRef, (v) => v && speech.say(prefs.t('refText'), true))
+/* ---------- FINAL 2 (20 missatges): la pantalla es fon a negre i hi apareix la pregunta ---------- */
+const refTextOn = ref(false)
+const refBtnOn = ref(false)
+const refBtn = ref(null)
+watch(showRef, (v) => {
+  if (!v) {
+    refTextOn.value = false
+    refBtnOn.value = false
+    return
+  }
+  composer.value?.blur()
+  document.body.classList.add('ending', 'blackout')
+  later(() => {
+    refTextOn.value = true
+    speech.say(prefs.t('refText'), true)
+  }, prefs.calm ? 1200 : 3000)
+  later(() => {
+    refBtnOn.value = true
+    nextTick(() => refBtn.value?.focus())
+  }, prefs.calm ? 2400 : 6000)
+})
 
 /* ---------- FINAL 1: deixar d'escriure ----------
    a) S'esvaeixen només els missatges dels altres; els de la persona es queden.
@@ -248,6 +268,7 @@ onBeforeUnmount(() => {
   alive = false
   speech.cancel()
   document.body.classList.remove('ending')
+  if (showRef.value) document.body.classList.remove('blackout')
   if (area.value) gsap.killTweensOf(area.value.querySelectorAll('.bubble'))
 })
 </script>
@@ -290,13 +311,13 @@ onBeforeUnmount(() => {
       </div>
     </BaseDialog>
 
-    <!-- FINAL 2: pregunta reflexiva als 20 missatges; només es pot tornar a començar -->
-    <BaseDialog v-model="showRef" labelledby="refT" :dismissible="false">
+    <!-- FINAL 2: als 20 missatges, pantalla negra amb la pregunta; només es pot tornar a començar -->
+    <section v-if="showRef" class="void-screen on" style="background: transparent"role="dialog" aria-modal="true" aria-labelledby="refT" aria-live="polite">
       <h2 id="refT" class="sr">{{ prefs.t('refTitle') }}</h2>
-      <p class="phrase">{{ prefs.t('refText') }}</p>
-      <div class="actions">
-        <button class="paper-btn pen hi" type="button" @click="refRestart">{{ prefs.t('refRestart') }}</button>
+      <p class="void-final" :class="{ on: refTextOn }">{{ prefs.t('refText') }}</p>
+      <div class="void-actions" :class="{ on: refBtnOn }">
+        <button ref="refBtn" class="paper-btn pen hi" type="button" @click="refRestart">{{ prefs.t('refRestart') }}</button>
       </div>
-    </BaseDialog>
+    </section>
   </section>
 </template>

@@ -12,7 +12,7 @@ Obra de **net art** feta amb **Vue 3 + Vite**. Pràctica 2 de Disseny Web · Gra
 Escrivint… simula una aplicació de missatgeria. La persona escriu, les converses responen i la pantalla s'omple de bafarades que reclamen atenció. L'obra té dos finals:
 
 - **Final 1 · Deixar d'escriure.** Cada cinc missatges l'obra pregunta si vols continuar. Si pares, s'esvaeixen només els missatges dels altres (els teus es queden sols a la pantalla), després tot es fon a negre i apareix la reflexió final: *qui t'ha preguntat a tu com estàs?*
-- **Final 2 · Vint missatges.** Si arribes als vint, apareix la pregunta *«Si deixessis d'escriure, algú notaria la teva absència?»* amb l'única opció de tornar a començar des de zero.
+- **Final 2 · Vint missatges.** Si arribes als vint, la pantalla es fon a negre i hi apareix la pregunta *«Si deixessis d'escriure, algú notaria la teva absència?»* amb l'única opció de tornar a començar des de zero.
 
 És una reinterpretació de la Pràctica 1 (versió en HTML/CSS/JS pur) cap a una aplicació Vue amb diverses pàgines, animació amb GSAP i tres fonts de dades.
 
