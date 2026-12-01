@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, watch, nextTick, onMounted, onBeforeUnmount } from 'vue'
 import { useRouter } from 'vue-router'
 import gsap from 'gsap'
 import BaseDialog from '../components/BaseDialog.vue'
@@ -155,7 +155,9 @@ watch([showCont, showRef], ([c, r]) => {
     })
   }
 })
-watch(showCont, (v) => v && speech.say(prefs.t('contTitle'), true))
+// Nivell de la pregunta: 1 (5 missatges), 2 (10) o 3 (15).
+const contStep = computed(() => Math.min(3, Math.max(1, Math.floor(session.sent / 5))))
+watch(showCont, (v) => v && speech.say(prefs.t(`cont${contStep.value}Text`, { n: session.sent, nom: session.name }), true))
 /* ---------- FINAL 2 (20 missatges): la pantalla es fon a negre i hi apareix la pregunta ---------- */
 const refTextOn = ref(false)
 const refBtnOn = ref(false)
@@ -301,13 +303,19 @@ onBeforeUnmount(() => {
       </form>
     </BaseDialog>
 
-    <!-- Vols continuar? (cada 5 missatges) -->
+    <!-- Vols continuar? (cada 5 missatges). Cada vegada és més dur, i a partir de la 2a el botó destacat és parar. -->
     <BaseDialog v-model="showCont" labelledby="contT" :dismissible="false">
-      <h2 id="contT">{{ prefs.t('contTitle') }}</h2>
-      <p>{{ prefs.t('contText', { n: session.sent }) }}</p>
+      <h2 id="contT">{{ prefs.t(`cont${contStep}Title`) }}</h2>
+      <p>{{ prefs.t(`cont${contStep}Text`, { n: session.sent, nom: session.name }) }}</p>
       <div class="actions">
-        <button class="paper-btn pen hi" type="button" @click="yes">{{ prefs.t('yes') }}</button>
-        <button class="paper-btn pen" type="button" @click="no">{{ prefs.t('no') }}</button>
+        <template v-if="contStep === 1">
+          <button class="paper-btn pen hi" type="button" @click="yes">{{ prefs.t('cont1Yes') }}</button>
+          <button class="paper-btn pen" type="button" @click="no">{{ prefs.t('cont1No') }}</button>
+        </template>
+        <template v-else>
+          <button class="paper-btn pen hi" type="button" @click="no">{{ prefs.t(`cont${contStep}No`) }}</button>
+          <button class="paper-btn pen" type="button" @click="yes">{{ prefs.t(`cont${contStep}Yes`) }}</button>
+        </template>
       </div>
     </BaseDialog>
 
