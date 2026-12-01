@@ -130,8 +130,12 @@ input[type=range], input[type=checkbox], input[type=radio] { display: inline-blo
 .compose-row { display: flex; align-items: center; gap: 10px; margin: 0; }
 .icon-send { width: 24px; height: 24px; stroke: currentColor; fill: none; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
 
-/* Pantalla final buida */
-.void-screen { position: fixed; inset: 0; z-index: 10; background: var(--paper); opacity: 0; pointer-events: none; transition: opacity 2.4s ease; display: grid; place-items: center; padding: 5rem max(24px, env(safe-area-inset-left, 0px)) 2rem; }
+/* FINAL 1: fosa a negre (capa per sobre del xat que es manté durant el canvi de pàgina) */
+body::after { content: ''; position: fixed; inset: 0; z-index: 9; background: #000; opacity: 0; pointer-events: none; transition: opacity 3s ease; }
+body.blackout::after { opacity: 1; pointer-events: auto; }
+
+/* Pantalla final: negre i la reflexió en blanc */
+.void-screen { position: fixed; inset: 0; z-index: 10; background: #000; color: #f1f1f1; opacity: 0; pointer-events: none; transition: opacity 2.4s ease; display: grid; place-items: center; padding: 5rem max(24px, env(safe-area-inset-left, 0px)) 2rem; }
 .void-screen.on { opacity: 1; pointer-events: auto; }
 .void-final { max-width: 30ch; text-align: center; font-family: var(--font-display); font-size: clamp(1.35rem, 4.2vw, 2rem); line-height: 1.6; opacity: 0; transition: opacity 4.5s ease; margin: 0; text-wrap: balance; }
 .void-final.on { opacity: 1; }

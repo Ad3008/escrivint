@@ -16,16 +16,20 @@ const on = ref(false)
 const finalOn = ref(false)
 const actionsOn = ref(false)
 
-// Mateix ritme que l'obra original: el buit apareix, després la frase, al final el botó.
+// La pantalla ja arriba en negre (FINAL 1): primer el silenci, després la reflexió i al final el botó.
 onMounted(() => {
-  later(() => (on.value = true), 300)
+  document.body.classList.add('blackout')
+  later(() => (on.value = true), 100)
   later(() => {
     finalOn.value = true
     speech.say(prefs.t('final'), true)
-  }, 6500)
-  later(() => (actionsOn.value = true), 15500)
+  }, 2000)
+  later(() => (actionsOn.value = true), 10000)
 })
-onBeforeUnmount(() => speech.cancel())
+onBeforeUnmount(() => {
+  speech.cancel()
+  document.body.classList.remove('blackout')
+})
 
 function restart() {
   session.reset()

@@ -138,10 +138,6 @@ function no() {
   showCont.value = false
   startFade()
 }
-function refStop() {
-  showRef.value = false
-  startFade()
-}
 function refRestart() {
   showRef.value = false
   restart()
@@ -162,7 +158,10 @@ watch([showCont, showRef], ([c, r]) => {
 watch(showCont, (v) => v && speech.say(prefs.t('contTitle'), true))
 watch(showRef, (v) => v && speech.say(prefs.t('refText'), true))
 
-/* ---------- Desaparició progressiva, silenci i frase final ---------- */
+/* ---------- FINAL 1: deixar d'escriure ----------
+   a) S'esvaeixen només els missatges dels altres; els de la persona es queden.
+   b) Uns segons després, la pantalla es torna negra a poc a poc.
+   c) Sobre el negre apareix la reflexió final (VoidView). */
 function startFade() {
   session.phase = 'fading'
   session.locked = true
@@ -170,10 +169,10 @@ function startFade() {
   composer.value?.blur()
   document.body.classList.add('ending')
 
-  const els = shuffle([...area.value.querySelectorAll('.bubble')])
+  const els = shuffle([...area.value.querySelectorAll('.bubble:not(.mine)')])
   const total = els.length
-  if (!total) return toVoid()
-  const step = Math.min(300, 14000 / total)
+  if (!total) return toBlack()
+  const step = Math.min(300, 8000 / total)
   let remaining = total
 
   els.forEach((el, i) => {
@@ -196,7 +195,7 @@ function startFade() {
           remaining--
           if (remaining === 0) {
             session.fadeLevel = 0
-            toVoid()
+            toBlack()
           }
         }
       })
@@ -204,16 +203,26 @@ function startFade() {
   })
 }
 
+// Només queden els missatges de la persona: es deixen veure uns segons i la pantalla es fon a negre.
+function toBlack() {
+  later(() => {
+    if (!alive) return
+    document.body.classList.add('blackout')
+    later(toVoid, prefs.calm ? 1200 : 3200)
+  }, 2800)
+}
+
 function toVoid() {
   session.phase = 'ended'
   session.ended = true
-  later(() => router.push({ name: 'void' }), 300)
+  router.push({ name: 'void' })
 }
 
+/* ---------- FINAL 2 (20 missatges): tornar a començar des de zero ---------- */
 function restart() {
   clear()
   speech.cancel()
-  document.body.classList.remove('ending')
+  document.body.classList.remove('ending', 'blackout')
   session.reset()
   nameValue.value = ''
   showName.value = true
@@ -281,13 +290,12 @@ onBeforeUnmount(() => {
       </div>
     </BaseDialog>
 
-    <!-- Pregunta final (als 20 missatges) -->
+    <!-- FINAL 2: pregunta reflexiva als 20 missatges; només es pot tornar a començar -->
     <BaseDialog v-model="showRef" labelledby="refT" :dismissible="false">
       <h2 id="refT" class="sr">{{ prefs.t('refTitle') }}</h2>
       <p class="phrase">{{ prefs.t('refText') }}</p>
       <div class="actions">
-        <button class="paper-btn pen hi" type="button" @click="refStop">{{ prefs.t('refStop') }}</button>
-        <button class="paper-btn pen" type="button" @click="refRestart">{{ prefs.t('refRestart') }}</button>
+        <button class="paper-btn pen hi" type="button" @click="refRestart">{{ prefs.t('refRestart') }}</button>
       </div>
     </BaseDialog>
   </section>
