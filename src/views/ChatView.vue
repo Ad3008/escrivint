@@ -312,12 +312,15 @@ onBeforeUnmount(() => {
     </BaseDialog>
 
     <!-- FINAL 2: als 20 missatges, pantalla negra amb la pregunta; només es pot tornar a començar -->
-    <section v-if="showRef" class="void-screen on" style="background: transparent"role="dialog" aria-modal="true" aria-labelledby="refT" aria-live="polite">
-      <h2 id="refT" class="sr">{{ prefs.t('refTitle') }}</h2>
-      <p class="void-final" :class="{ on: refTextOn }">{{ prefs.t('refText') }}</p>
-      <div class="void-actions" :class="{ on: refBtnOn }">
-        <button ref="refBtn" class="paper-btn pen hi" type="button" @click="refRestart">{{ prefs.t('refRestart') }}</button>
-      </div>
-    </section>
+    <!-- Teleport al <body> perquè quedi per sobre de la capa negra (body::after) -->
+    <Teleport to="body">
+      <section v-if="showRef" class="void-screen on" style="background: transparent" role="dialog" aria-modal="true" aria-labelledby="refT" aria-live="polite">
+        <h2 id="refT" class="sr">{{ prefs.t('refTitle') }}</h2>
+        <p class="void-final" :class="{ on: refTextOn }">{{ prefs.t('refText') }}</p>
+        <div class="void-actions" :class="{ on: refBtnOn }">
+          <button ref="refBtn" class="paper-btn pen hi" type="button" @click="refRestart">{{ prefs.t('refRestart') }}</button>
+        </div>
+      </section>
+    </Teleport>
   </section>
 </template>
