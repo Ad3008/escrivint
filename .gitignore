@@ -5,3 +5,7 @@ dist
 .firebase
 *.log
 .DS_Store
+
+# Claus de compte de servei de Firebase (secretes)
+*-firebase-adminsdk-*.json
+clau-firebase*.json
