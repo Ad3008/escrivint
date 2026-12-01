@@ -249,7 +249,7 @@ onBeforeUnmount(() => {
       <div ref="area" class="area" role="log" :aria-label="prefs.t('areaLabel')">
         <ChatBubble v-for="b in session.bubbles" :key="b.id" :bubble="b" />
       </div>
-      <div class="hint" :class="{ off: session.sent > 0 }" aria-hidden="true">
+      <div class="hint" :class="{ off: session.sent > 0 || session.phase !== 'chat' || showName }" aria-hidden="true">
         <p>{{ prefs.t('hint') }}</p>
         <svg viewBox="0 0 48 96"><path d="M24 4 C 12 24, 36 44, 24 88" /><path d="M33 80 L 24 88 L 20 77" /></svg>
       </div>
