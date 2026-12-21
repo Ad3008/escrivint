@@ -4,14 +4,14 @@ Obra de **net art** feta amb **Vue 3 + Vite**. Pràctica 2 de Disseny Web · Gra
 
 **Autors:** Alba Montoya, Adrià Gabaldón i Duna Ibars
 
-- Web publicada (Firebase Hosting): `https://<el-teu-projecte>.web.app` ← *completar*
-- Web publicada (GitHub Pages): `https://<usuari>.github.io/<repositori>/` ← *completar*
+- Web publicada (Firebase Hosting): <https://escrivint-netart.web.app>
+- Web publicada (GitHub Pages): <https://ad3008.github.io/escrivint/>
 
 ## Què és
 
 Escrivint… simula una aplicació de missatgeria. La persona escriu, les converses responen i la pantalla s'omple de bafarades que reclamen atenció. L'obra té dos finals:
 
-- **Final 1 · Deixar d'escriure.** Cada cinc missatges l'obra pregunta si vols continuar. Si pares, s'esvaeixen només els missatges dels altres (els teus es queden sols a la pantalla), després tot es fon a negre i apareix la reflexió final: *qui t'ha preguntat a tu com estàs?*
+- **Final 1 · Deixar d'escriure.** Cada cinc missatges (als 5, 10 i 15) l'obra pregunta si vols continuar, amb un to més dur cada vegada. Si pares, s'esvaeixen només els missatges dels altres (els teus es queden sols a la pantalla), després tot es fon a negre i apareix la reflexió final: *qui t'ha preguntat a tu com estàs?*
 - **Final 2 · Vint missatges.** Si arribes als vint, la pantalla es fon a negre i hi apareix la pregunta *«Si deixessis d'escriure, algú notaria la teva absència?»* amb l'única opció de tornar a començar des de zero.
 
 És una reinterpretació de la Pràctica 1 (versió en HTML/CSS/JS pur) cap a una aplicació Vue amb diverses pàgines, animació amb GSAP i tres fonts de dades.
@@ -24,7 +24,7 @@ Escrivint… simula una aplicació de missatgeria. La persona escriu, les conver
 | Vue Router, diverses subpàgines | `/` converses · `/buit` final · `/sobre` · 404 (`src/router/index.js`) |
 | Framework CSS | **PaperCSS** (botons i camps dibuixats a mà, utilitats) + CSS propi a `src/assets/main.css` |
 | Framework JS / animació | **GSAP** (entrada i sortida de bafarades, transicions de ruta) + **Pinia** (estat) |
-| JSON propi | `src/data/*.json`: missatges, perfils, textos en català i castellà, configuració. També és la còpia de reserva si Firebase o l'API no responen |
+| JSON propi | `src/data/*.json`: missatges, respostes segons el que escriu la persona, perfils, textos en català i castellà, configuració. Els missatges i els perfils també són la còpia de reserva si Firebase no respon |
 | API pública | **TMDB**: pel·lícula d'estrena recent i data d'estrena dins d'alguns missatges (`src/services/movies.js`) |
 | Base de dades Firebase | **Firestore**: col·leccions `perfils` i `missatges`, només lectura (`src/services/firebase.js`, `src/stores/content.js`) |
 | Accessibilitat | Teclat, `<dialog>` natius, enllaç per saltar al contingut, `aria-live`, lectura en veu alta, mida de text, volum/silenci, **reduir el moviment** (també respecta `prefers-reduced-motion`), contrast, mode fosc |
@@ -64,7 +64,9 @@ Copia `.env.example` a `.env` i omple els valors que vulguis activar.
 6. **Puja les dades:** descarrega una clau de compte de servei (Configuració del projecte → Comptes de servei), i executa
    `GOOGLE_APPLICATION_CREDENTIALS=/ruta/a/clau.json npm run seed`.
    Això crea les col·leccions `perfils` (11 documents) i `missatges` (documents `ca` i `es`) a partir dels JSON de `src/data/`. **La clau de compte de servei és secreta: no la pugis al repositori.**
-7. Publica la web: `npm run deploy:firebase`.
+7. Publica la web: `npm run deploy:firebase` (fa el build i publica la web i les regles de Firestore). Per publicar només la web: `npm run build && firebase deploy --only hosting`.
+
+El `.env` ha d'existir **abans** del build: sense aquests valors la web es publica igualment, però sense Firestore ni TMDB. Si canvies els perfils o els missatges de `src/data/`, torna a executar `npm run seed`: quan Firestore respon, la web fa servir les seves dades i no les del JSON.
 
 `firestore.rules` només permet **llegir**; la web mai escriu res a la base de dades. Si Firestore no respon o les dades no són vàlides, l'obra continua amb el JSON local.
 
@@ -89,11 +91,10 @@ src/
 ├── composables/            useAudio · useSpeech · useLive · useTimers
 ├── stores/                 prefs (idioma, mida, so…) · session (estat de la visita) · content (perfils i missatges)
 ├── services/               movies.js (API TMDB) · firebase.js (Firestore)
-├── data/                   JSON propi (missatges, contactes, textos, configuració)
+├── data/                   JSON propi (missatges, respostes, contactes, textos, configuració)
 └── assets/main.css         estil quadern sobre PaperCSS
 scripts/seed-firestore.mjs  puja els JSON a Firestore
 index.html                  punt de muntatge de Vite (<div id="app">); tota la interfície és als components .vue
-docs/                       informe, guió de presentació i captures
 ```
 
 ## Crèdits

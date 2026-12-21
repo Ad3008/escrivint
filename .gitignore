@@ -9,3 +9,7 @@ dist
 # Claus de compte de servei de Firebase (secretes)
 *-firebase-adminsdk-*.json
 clau-firebase*.json
+
+# Material que no forma part de la web (es conserva només en local)
+/docs/
+/escrivint-vue/
